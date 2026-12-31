@@ -1,0 +1,91 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}body{background:#10141e;color:#f4f6ff;margin:auto;max-width:620px;padding:20px 18px 120px;font:15px system-ui;--mint:#bcf9ce}header,.row,nav{display:flex;align-items:center;gap:10px}header{justify-content:space-between;font-size:22px;font-weight:750}strong{color:var(--mint)}small,label{color:#abb4c8;font-size:13px;display:block;margin:5px 0}h1{letter-spacing:-1.4px;font-size:31px;margin:28px 0 15px}h2{font-size:19px;margin:24px 0 12px}button,input,textarea,select{font:inherit;color:inherit;border:0;border-radius:15px;background:#212837;padding:13px;min-width:0}button{cursor:pointer;font-weight:600}button:active{opacity:.65}section{background:radial-gradient(circle at 95% 10%,#c0baff,transparent 54%),linear-gradient(120deg,#c5fbd5,#a1e5de);color:#10232b;padding:22px;border-radius:26px;justify-content:space-between}section button,.primary{background:#121c27;color:white;margin-top:17px}section b{font-size:23px;display:block;letter-spacing:-.7px;margin-bottom:5px}aside{border-radius:50%;background:conic-gradient(#203940 var(--p),#ffffff66 0);padding:8px}aside b{display:grid;place-items:center;margin:0;background:#c7e6ed;width:84px;height:84px;border-radius:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.grid button{text-align:left;padding:17px;background:#202735}.grid i,nav i{display:block;font:24px system-ui;color:#b9adff;margin-bottom:6px}.grid button:nth-child(even) i{color:var(--mint)}nav{position:fixed;bottom:0;background:#181e2bf7;padding:9px 4px 13px;left:0;right:0;max-width:620px;margin:auto;gap:0;border-top:1px solid #32394a}nav button{flex:1;font-size:12px;padding:4px 0;background:none;color:#aab3c6}nav i{color:inherit;margin:0}.active,.active i{color:var(--mint)}article{background:#1c2230;border-radius:18px;padding:9px;margin:9px 0}article .text{text-align:left;flex:1;background:none;overflow-wrap:anywhere;padding:8px;white-space:pre-wrap}.done{text-decoration:line-through;color:#9aabc1}.primary,.checked{background:var(--mint);color:#132c21}.add{float:right;color:var(--mint);font-size:15px}dialog{width:94%;max-width:500px;border:none;border-radius:24px;background:#181e2b;color:white;padding:21px}dialog::backdrop{background:#050714bb}input,textarea,select{width:100%;margin:4px 0 10px;color-scheme:dark}textarea{height:115px}.clock{font-size:54px;text-align:center;font-variant-numeric:tabular-nums;padding:32px 0;color:var(--mint)}p{color:#a8b2c5;line-height:1.6}progress{accent-color:#acf4c4;width:100%}
+
+.ask{width:100%;margin-top:14px;text-align:left;color:#d3c8ff;background:#292442}
+section{background:radial-gradient(circle at 90% 35%,#53398c,transparent 64%),#252940;color:white;border:1px solid #ffffff22}aside{background:conic-gradient(#bf98ff var(--p),#ffffff20 0)}aside b{background:#272443}
+body{background:radial-gradient(ellipse at top right,#272342,transparent 55%) fixed,#10141e;min-height:100vh;--mint:#ceb8ff}
+main,dialog[open]{animation:fade .24s ease-out}@keyframes fade{from{opacity:.35;transform:translateY(5px)}}
+.grid button,article,nav{border:1px solid #ffffff12;backdrop-filter:blur(16px)}.grid button{background:#ffffff0c}.light{background:#f2f1fb;color:#211e35;--mint:#6533b2}.light :is(button,input,textarea,select,dialog,article,nav){background:white;color:#302746;color-scheme:light}.light :is(p,small,label){color:#605878}.light :is(.checked,.primary){background:#6236ac;color:white}.light nav .active,.light .grid i{color:#753fc1}.light dialog{background:#eeebfa}.light .done{color:#746d86}h1,button{overflow-wrap:anywhere}dialog button{margin-top:10px}
+</style>
+<header><span><strong>✦</strong> LifeOS</span><small id=date></small><button onclick="prefs()" aria-label="Settings">⚙</button></header><main></main><nav></nav><dialog></dialog>
+<script>
+const $=s=>document.querySelector(s),dlg=$('dialog'),db=window.Pocket||{state:()=>localStorage.life||'[]',write:(old,s)=>(localStorage.life=s,true)},names=['Home','Tasks','Habits','Shopping','Weekly','Sync','Wallet','Focus','Journal','Goals'],icons=['⌂','✓','↻','▤','▥','☁','◫','◷','✎','◎']
+let snapshot=db.state(),a=JSON.parse(snapshot),tab=0,query=''
+const day=(offset=0)=>{let d=new Date();d.setDate(d.getDate()+offset);return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)},esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),list=t=>a.filter(x=>x.t===t),done=x=>x.t===2?x.days.includes(day()):x.t===9?+x.value>=+x.target:x.done
+function save(){if(!db.write(snapshot,JSON.stringify(a))){alert('Storage full. Changes could not be saved.');}a=JSON.parse(snapshot=db.state());render()}
+function go(t){if(t===6)return window.Pocket?Pocket.page(true):location.href='money.html';tab=t;query='';scrollTo(0,0);render()}
+function closeSheet(){if(dlg.open)dlg.close();else if(tab)go(0);else return false;return true}
+function toggle(id){let x=a.find(i=>i.id===id);if(x.t===2)x.days=done(x)?x.days.filter(d=>d!==day()):x.days.concat(day());else {x.done=!x.done;x.finished=x.done?day():null};save()}
+function streak(x){let i=done(x)?0:1,n=0;while(x.days.includes(day(-i++)))n++;return n}
+function cards(rows){return rows.map(x=>'<article class=row>'+(x.t<=3?'<button aria-label="Toggle completion" class="'+(done(x)?'checked':'')+'" onclick="toggle('+x.id+')">'+(done(x)?'✓':'○')+'</button>':'')+'<button class=text onclick="edit('+x.t+','+x.id+')"><span class="'+(done(x)?'done':'')+'">'+esc(x.title)+'</span><small>'+(x.t===2?streak(x)+' day streak · '+x.days.length+' total':x.t===8?x.date+' · '+x.mood:x.t===9?x.date+' · '+x.value+' / '+x.target:x.t===3?esc(x.group):x.date+' · '+x.kind+' · '+x.priority+' '+(x.time||''))+'</small>'+(x.t===9?'<progress value="'+x.value+'" max="'+x.target+'"></progress>':'')+esc(x.notes||'')+'</button></article>').join('')||'<p>No entries here yet.</p>'}
+function render(){
+$('#date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})
+$('nav').innerHTML=[0,1,2,4,6].map(i=>'<button class="'+(i===tab?'active':'')+'" onclick="go('+i+')"><i>'+icons[i]+'</i>'+names[i]+'</button>').join('')
+let tasks=list(1).filter(x=>x.date===day()||(!done(x)&&x.date<day())),today=tasks.concat(list(2)),n=today.filter(done).length,p=today.length?Math.round(n*100/today.length):0
+let h='<h1>'+names[tab]+'</h1>'
+document.body.className=settings().light?'light':''
+if(!tab)h='<h1>Good '+(new Date().getHours()<12?'morning':new Date().getHours()<17?'afternoon':'evening')+', '+esc(settings().name||'Mohammad')+'</h1><section class=row><div><b>Daily progress</b>'+n+' of '+today.length+' complete<br><button onclick="edit(1)">＋ Add task</button></div><aside style="--p:'+p+'%"><b>'+p+'%</b></aside></section><button class=ask onclick="assistant()">✦ &nbsp; Ask LifeOS to plan something…</button><div class=grid>'+[7,9,8,4,3,5].map(i=>'<button onclick="go('+i+')"><i>'+icons[i]+'</i>'+names[i]+'<small>'+[,,,list(3).filter(x=>!done(x)).length+' to buy','Last 7 days','Account & backup','Expenses & debts',minutes()+' min today',list(8).length+' entries',list(9).filter(x=>!done(x)).length+' active'][i]+'</small></button>').join('')+'</div><h2>Today & overdue</h2>'+(today.length?cards(today):'<p>Add a task or start a daily habit to fill your plan.</p>')
+else if(tab===7)h+=timerView()
+else if(tab===8)h='<button class=add onclick="edit(8)">＋ New</button>'+h+'<input placeholder="Search journal" oninput="searchJournal(this.value)"><div id=results>'+cards(journal())+'</div>'
+else if(tab===5)h+=account()
+else if(tab===4)h+=report()
+else h='<button class=add onclick="edit('+tab+')">＋ New</button>'+h+(tab===1?'<button onclick="assistant()">✦ Smart entry</button>':'')+cards(list(tab).sort((x,y)=>Number(done(x))-Number(done(y))||(tab===1?(x.date+x.time).localeCompare(y.date+y.time):tab===3?x.group.localeCompare(y.group):0)))
+$('main').innerHTML=h
+}
+function settings(){return list(0)[0]||{t:0}}
+function show(title,html,fn){
+dlg.innerHTML='<form><button type=button style="float:right" onclick="dlg.close()">×</button><h2>'+title+'</h2>'+html+'<button class=primary>Save</button></form>'
+$('form').onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));fn(o)}
+if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function field(k,title,v='',type='text',attrs=''){return '<label>'+title+'<input name="'+k+'" type="'+type+'" value="'+esc(v)+'" '+attrs+'></label>'}
+function select(k,title,v,opts){return '<label>'+title+'<select name='+k+'>'+opts.map(y=>'<option '+(y===v?'selected':'')+'>'+y+'</option>').join('')+'</select></label>'}
+function prefs(){let x=settings();show('Preferences',field('name','First name',x.name||'Mohammad','text','maxlength=22 required')+select('theme','Appearance',x.light?'Light':'Dark',['Dark','Light'])+select('widget','Android widget',x.widget,['Daily progress','Shopping','Habits'])+'<small>Add the LifeOS widget from your launcher.</small>',o=>{a=a.filter(i=>i.t);a.push({...o,t:0,light:o.theme==='Light'});dlg.close();save()})}
+function edit(t,id,draft={}){
+let x=a.find(i=>id&&i.id===id)||{t,id:Date.now(),days:[],date:day(),...draft}
+show(names[t],field('title',t===3?'Item':'Title',x.title||'','text','required maxlength=120')+(t===1?select('kind','Type',x.kind,['Task','Appointment','Reminder'])+field('date','Date',x.date,'date','required')+field('time','Notify at (optional)',x.time||'','time')+select('priority','Priority',x.priority,['Normal','High','Low']):t===8?field('date','Entry date',x.date,'date','required')+select('mood','Mood',x.mood,['Calm','Happy','Focused','Tired','Sad','Anxious']):t===9?field('date','Target date',x.date,'date','required')+field('value','Progress',x.value||0,'number','min=0 required')+field('target','Target',x.target||100,'number','min=1 required'):t===3?field('group','List',x.group||'Groceries','text','required maxlength=50'):'')+'<label>Notes<textarea name=notes maxlength=2000>'+esc(x.notes||'')+'</textarea></label>'+(id?'<button type=button onclick="removeRow('+id+')">Delete</button> ':''),o=>{
+if(!o.title.trim())return alert('Enter a title')
+if(o.kind==='Reminder'&&!o.time)return alert('Choose a reminder time')
+let at=o.time?new Date(o.date+'T'+o.time).getTime():0
+if(at&&!x.done&&at<=Date.now()&&at!==x.at)return alert('Select a future time')
+if(at&&window.Pocket)Pocket.permission()
+Object.assign(x,o,{at});if(!id)a.unshift(x);dlg.close();save()})}
+function removeRow(id){if(confirm('Delete this entry?')){a=a.filter(x=>x.id!==id);dlg.close();save()}}
+function assistant(){show('✦ Smart entry','<p>Try “Remind me to call Mom tomorrow at 6 pm”, “Dentist appointment Friday at 14:30” or “Study in 20 minutes”.</p>'+field('q','Instruction','','text','required maxlength=120'),o=>edit(1,null,parse(o.q)));$('dialog .primary').textContent='Review task'}
+function parse(q){
+let date=day(),time='',kind=/appointment|meeting/i.test(q)?'Appointment':/remind/i.test(q)?'Reminder':'Task'
+let title=q.replace(/^(please )?(remind me( to)?|add( a)? task( to)?|schedule)\s*/i,'').replace(/\b(today|tomorrow|sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/i,m=>{let i=['sun','mon','tue','wed','thu','fri','sat'].indexOf(m.toLowerCase().slice(0,3));date=day(i<0?Number(/^tom/i.test(m)):(i-new Date().getDay()+7)%7||7);return ''}).replace(/\bin (\d+) (min(?:ute)?s?|hours?)\b/i,(_,n,u)=>{let d=new Date(Date.now()+n*(/^h/i.test(u)?3600000:60000));date=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);time=d.toTimeString().slice(0,5);return ''}).replace(/\b(?:at\s+)?(\d{1,2})(?::([0-5]\d))?\s*(am|pm)?\b/i,(m,h,v,s)=>{if(+h>23||(!s&&!v&&!/^at/i.test(m)))return m;time=String(s?h%12+(/pm/i.test(s)?12:0):+h).padStart(2,'0')+':'+(v||'00');return ''})
+return {date,time,kind,title:title.trim()}}
+function report(){let sum=0,h=0,rows='';for(let i=6;i>=0;i--){let d=day(-i),t=list(1).filter(x=>x.finished===d).length,b=list(2).filter(x=>x.days.includes(d)).length;sum+=t;h+=b;rows+='<article>'+d.slice(5)+' · '+t+' tasks · '+b+' habits<progress max="'+Math.max(1,list(1).length+list(2).length)+'" value="'+(t+b)+'"></progress></article>'}return '<section><b>'+sum+' tasks completed</b>'+h+' habit check-ins in 7 days<br>'+list(7).filter(x=>x.date>=day(-6)&&x.date<=day()).reduce((s,x)=>s+x.duration,0)+' focus minutes</section>'+rows+'<small>Based on your current entries. Deleting an entry also removes its history.</small>'}
+function account(){
+if(!window.Cloud)return '<p>Cloud sync is available in the Android app.</p>'
+return '<section><div><b>LifeOS Cloud</b><span id=status>'+esc(Cloud.status())+'</span></div></section><p>Sync tasks, finances, habits, shopping, journal, focus sessions, goals and preferences with your private account.</p>'+(Cloud.active()?'<button class=primary onclick="Cloud.refresh()">Sync now</button> <button onclick="disconnect()">Disconnect</button><p>Disconnecting keeps this phone’s local data. It stays linked to this account.</p>':'<p>Signing in merges this phone’s data with your account. Use your own device.</p><h2>Email and password</h2><form id=auth onsubmit="authEmail(event)"><input name=mail type=email placeholder="Email" autocomplete=email required><input name=pass type=password placeholder="Password" autocomplete=current-password required><button class=primary>Sign in</button> <button type=button onclick="register()">Create account</button></form>')
+}
+function register(){let f=$('#auth');if(f.pass.value.length<8)return alert("Use at least 8 characters for a new password.");if(f.reportValidity()){Cloud.email(f.mail.value,f.pass.value,true);f.pass.value=''}}
+function authEmail(e){e.preventDefault();let f=e.target;Cloud.email(f.mail.value,f.pass.value,false);f.pass.value=''}
+function disconnect(){if(confirm('Stop syncing and keep local entries on this device?'))Cloud.disconnect()}
+let connected=window.Cloud&&Cloud.active()
+setInterval(()=>{
+ if(!window.Cloud||document.hidden||dlg.open)return
+ let changed=connected!==Cloud.active();connected=Cloud.active()
+ if($('#status'))$('#status').textContent=Cloud.status()
+ let fresh=db.state()
+ if(fresh!==snapshot){a=JSON.parse(snapshot=fresh);if(tab!==5||changed)render()}
+ else if(changed&&tab===5)render()
+},1800)
+setInterval(()=>{if(window.Cloud&&!document.hidden)Cloud.refresh()},45000)
+function journal(){return list(8).sort((x,y)=>y.date.localeCompare(x.date))}
+function searchJournal(q){$('#results').innerHTML=cards(journal().filter(x=>(x.title+' '+x.notes).toLowerCase().includes(q.toLowerCase())))}
+function minutes(){return list(7).filter(x=>x.date===day()).reduce((s,x)=>s+x.duration,0)}
+function timer(){return list(10)[0]}
+function startTimer(){let duration=Number($('#duration').value);if(!Number.isInteger(duration)||duration<1||duration>180)return alert('Choose 1–180 minutes');a.push({t:10,id:Date.now(),title:'Focus complete',kind:'LifeOS',duration,at:Date.now()+duration*60000});if(window.Pocket)Pocket.permission();save()}
+function changeTimer(reset){let x=timer();if(reset)a=a.filter(y=>y!==x);else if(x.at){x.left=Math.max(1,x.at-Date.now());x.at=0}else x.at=Date.now()+x.left;save()}
+function timerView(){let x=timer();return (x?'<div class=clock id=count>'+remaining()+'</div><div class=row><button onclick="changeTimer(false)">'+(x.at?'Pause':'Resume')+'</button><button onclick="changeTimer(true)">Reset</button></div>':field('duration','Session length in minutes',25,'number','id=duration min=1 max=180')+'<button class=primary onclick="startTimer()">Start focus</button>')+'<h2>'+minutes()+' minutes today</h2>'+list(7).slice(0,12).map(x=>'<article>'+x.date+' · '+x.duration+' min</article>').join('')}
+function remaining(){let x=timer(),n=Math.max(0,Math.ceil((x.at?x.at-Date.now():x.left)/1000));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function tick(){let x=timer();if(!x)return;if(dlg.open)return;if(x.at&&Date.now()>=x.at){let d=new Date(x.at);x.t=7;x.date=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);x.at=0;save()}else if($('#count'))$('#count').textContent=remaining()}
+setInterval(tick,500)
+let todayKey=day();setInterval(()=>{if(todayKey!==day()){todayKey=day();render()}},10000)
+render()
+</script>

@@ -1,1 +1,8 @@
-build/\n*.jks\n*.keystore\n.env*\nlocal.properties\n__pycache__/\n.idea/\n.DS_Store\n
+build/
+*.jks
+*.keystore
+.env*
+local.properties
+__pycache__/
+.idea/
+.DS_Store
