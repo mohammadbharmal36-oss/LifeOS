@@ -16,5 +16,5 @@ zipalign 4 "$out/base.apk" "$out/aligned.apk"
 if [ ! -f build/dev.jks ]; then
   keytool -genkeypair -keystore build/dev.jks -alias dev -keyalg RSA -validity 3650 -dname CN=LifeOSDev -storepass android -keypass android
 fi
-apksigner sign --min-sdk-version 21 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --ks build/dev.jks --ks-pass pass:android --out build/LifeOS-2.3.apk "$out/aligned.apk"
-apksigner verify --verbose build/LifeOS-2.3.apk
+apksigner sign --min-sdk-version 21 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --ks build/dev.jks --ks-pass pass:android --out build/LifeOS-2.3.1.apk "$out/aligned.apk"
+apksigner verify --verbose build/LifeOS-2.3.1.apk

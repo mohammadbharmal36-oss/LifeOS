@@ -1,7 +1,7 @@
 <p align="center"><img src="res/mipmap-xxxhdpi/launcher.png" width="88" alt="LifeOS icon"></p>
 <h1 align="center">LifeOS</h1>
 <p align="center">Plan your day, build habits and keep track of money on Android.</p>
-<p align="center"><strong><a href="https://github.com/mohammadbharmal36-oss/LifeOS/raw/refs/heads/main/apk/LifeOS-2.3.apk">Download LifeOS 2.3 APK</a></strong> · Android 8+ · <a href="docs/DEVELOPMENT.md">Developer guide</a></p>
+<p align="center"><strong><a href="https://github.com/mohammadbharmal36-oss/LifeOS/raw/refs/heads/main/apk/LifeOS-2.3.1.apk">Download LifeOS 2.3.1 APK</a></strong> · Android 8+ · <a href="docs/DEVELOPMENT.md">Developer guide</a></p>
 
 ## Inside the app
 
@@ -27,10 +27,10 @@
 <details>
 <summary>Verify the APK download</summary>
 
-Run `sha256sum apk/LifeOS-2.3.apk` from the repository root and compare the result with
+Run `sha256sum apk/LifeOS-2.3.1.apk` from the repository root and compare the result with
 
 ```
-5aa249cb2e98801b0bae406b28f028796220084f708752cddf3b34203ee06248
+6ca3ad85504e25007a476f1d3eee3985c28b6a094784cac1b513f04095494b0a
 ```
 </details>
 
@@ -52,7 +52,7 @@ On Linux, install Java 17, zip, Android SDK platform 35, build-tools 35.0.0 and 
 
 ```sh
 bash build.sh
-# Output in build/LifeOS-2.3.apk
+# Output in build/LifeOS-2.3.1.apk
 
 python -m pip install playwright
 python -m playwright install chromium
