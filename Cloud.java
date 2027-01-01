@@ -123,7 +123,7 @@ public final class Cloud {
     try(SQLiteDatabase d=Main.db(c)){d.beginTransaction();try{
      put(d,"base",remote.toString());put(d,"life",now);put(d,"ledger",money);d.setTransactionSuccessful();
     }finally{d.endTransaction();}}
-    if(!old.equals(now)){Main.schedule(c,old,true);Main.schedule(c,now,false);Main.widget(c);}
+    if(!old.equals(now)){Reminders.update(c,false);Main.widget(c);}
     message(p,now.equals(l.toString())&&money.equals(w.toString())?"Synced "+java.text.DateFormat.getTimeInstance().format(new Date()):"Changes queued");
    }
   }catch(HttpError e){if(e.code==401||e.code==400){p.edit().remove("access").remove("refresh").apply();message(p,"Session ended. Sign in again.");}else message(p,"Sync paused · HTTP "+e.code+". Retrying automatically.");}

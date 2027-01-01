@@ -1,7 +1,7 @@
 <p align="center"><img src="res/mipmap-xxxhdpi/launcher.png" width="88" alt="LifeOS icon"></p>
 <h1 align="center">LifeOS</h1>
 <p align="center">Plan your day, build habits and keep track of money on Android.</p>
-<p align="center"><strong><a href="https://github.com/mohammadbharmal36-oss/LifeOs/raw/refs/heads/main/apk/LifeOS-2.1.apk">Download LifeOS 2.1 APK</a></strong> · Android 8+ · <a href="docs/DEVELOPMENT.md">Developer guide</a></p>
+<p align="center"><strong><a href="https://github.com/mohammadbharmal36-oss/LifeOS/raw/refs/heads/main/apk/LifeOS-2.2.apk">Download LifeOS 2.2 APK</a></strong> · Android 8+ · <a href="docs/DEVELOPMENT.md">Developer guide</a></p>
 
 ## Inside the app
 
@@ -27,12 +27,18 @@
 <details>
 <summary>Verify the APK download</summary>
 
-Run `sha256sum apk/LifeOS-2.1.apk` from the repository root and compare the result with
+Run `sha256sum apk/LifeOS-2.2.apk` from the repository root and compare the result with
 
 ```
-0ddf033607381dd8241d210afd5b6a382e32a6c3139c443c0ecdcae210290ac3
+cdbb07ed90d1575177227252d60d60ea816cbe8c4398331f34fa2ae4c3cd9086
 ```
 </details>
+
+## Reminders
+
+Open **Settings → Reminders** and allow notifications. Use **Send test** to check delivery. Tasks without a time, overdue tasks and due goals use 9 AM. Unfinished habits use 8 PM unless you set a custom time on the habit. Journal reminders are optional. Tap a notification to open its section.
+
+Reminders run offline on each phone using the latest local data. Android may delay delivery without precise timing access. Reopen LifeOS after force-stopping it or changing permissions.
 
 ## Data and privacy
 
@@ -46,7 +52,7 @@ On Linux, install Java 17, zip, Android SDK platform 35, build-tools 35.0.0 and 
 
 ```sh
 bash build.sh
-# Output in build/LifeOS-2.1.apk
+# Output in build/LifeOS-2.2.apk
 
 python -m pip install playwright
 python -m playwright install chromium

@@ -20,7 +20,7 @@ function go(t){if(t===6)return window.Pocket?Pocket.page(true):location.href='mo
 function closeSheet(){if(dlg.open)dlg.close();else if(tab)go(0);else return false;return true}
 function toggle(id){let x=a.find(i=>i.id===id);if(x.t===2)x.days=done(x)?x.days.filter(d=>d!==day()):x.days.concat(day());else {x.done=!x.done;x.finished=x.done?day():null};save()}
 function streak(x){let i=done(x)?0:1,n=0;while(x.days.includes(day(-i++)))n++;return n}
-function cards(rows){return rows.map(x=>'<article class=row>'+(x.t<=3?'<button aria-label="Toggle completion" class="'+(done(x)?'checked':'')+'" onclick="toggle('+x.id+')">'+(done(x)?'✓':'○')+'</button>':'')+'<button class=text onclick="edit('+x.t+','+x.id+')"><span class="'+(done(x)?'done':'')+'">'+esc(x.title)+'</span><small>'+(x.t===2?streak(x)+' day streak · '+x.days.length+' total':x.t===8?x.date+' · '+x.mood:x.t===9?x.date+' · '+x.value+' / '+x.target:x.t===3?esc(x.group):x.date+' · '+x.kind+' · '+x.priority+' '+(x.time||''))+'</small>'+(x.t===9?'<progress value="'+x.value+'" max="'+x.target+'"></progress>':'')+esc(x.notes||'')+'</button></article>').join('')||'<p>No entries here yet.</p>'}
+function cards(rows){return rows.map(x=>'<article class=row>'+(x.t<=3?'<button aria-label="Toggle completion" class="'+(done(x)?'checked':'')+'" onclick="toggle('+x.id+')">'+(done(x)?'✓':'○')+'</button>':'')+'<button class=text onclick="edit('+x.t+','+x.id+')"><span class="'+(done(x)?'done':'')+'">'+esc(x.title)+'</span><small>'+(x.t===2?streak(x)+' day streak · '+x.days.length+' total · '+esc(x.habitTime||settings().habitTime||'20:00'):x.t===8?x.date+' · '+x.mood:x.t===9?x.date+' · '+x.value+' / '+x.target:x.t===3?esc(x.group):x.date+' · '+x.kind+' · '+x.priority+' '+(x.time||''))+'</small>'+(x.t===9?'<progress value="'+x.value+'" max="'+x.target+'"></progress>':'')+esc(x.notes||'')+'</button></article>').join('')||'<p>No entries here yet.</p>'}
 function render(){
 $('#date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})
 $('nav').innerHTML=[0,1,2,4,6].map(i=>'<button class="'+(i===tab?'active':'')+'" onclick="go('+i+')"><i>'+icons[i]+'</i>'+names[i]+'</button>').join('')
@@ -38,19 +38,27 @@ $('main').innerHTML=h
 function settings(){return list(0)[0]||{t:0}}
 function show(title,html,fn){
 dlg.innerHTML='<form><button type=button style="float:right" onclick="dlg.close()">×</button><h2>'+title+'</h2>'+html+'<button class=primary>Save</button></form>'
-$('form').onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));fn(o)}
+dlg.querySelector('form').onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));fn(o)}
 if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 function field(k,title,v='',type='text',attrs=''){return '<label>'+title+'<input name="'+k+'" type="'+type+'" value="'+esc(v)+'" '+attrs+'></label>'}
 function select(k,title,v,opts){return '<label>'+title+'<select name='+k+'>'+opts.map(y=>'<option '+(y===v?'selected':'')+'>'+y+'</option>').join('')+'</select></label>'}
-function prefs(){let x=settings();show('Preferences',field('name','First name',x.name||'Mohammad','text','maxlength=22 required')+select('theme','Appearance',x.light?'Light':'Dark',['Dark','Light'])+select('widget','Android widget',x.widget,['Daily progress','Shopping','Habits'])+'<small>Add the LifeOS widget from your launcher.</small>',o=>{a=a.filter(i=>i.t);a.push({...o,t:0,light:o.theme==='Light'});dlg.close();save()})}
+function reminders(x){
+ const toggle=(k,label,v='On')=>select(k,label,x[k]||v,['On','Off'])
+ return '<h2>Reminders</h2>'+(window.Pocket?'<small id=delivery>'+esc(Pocket.reminderStatus())+'</small><button type=button onclick="Pocket.notificationSettings()">Android settings</button> <button type=button onclick="Pocket.testNotification()">Send test</button> <button type=button onclick="Pocket.exactSettings()">Precise timing</button>':'')+
+ toggle('notifyTasks','Tasks and appointments')+toggle('notifyGoals','Goals')+field('taskTime','Due and overdue summary',x.taskTime||'09:00','time','required')+
+ toggle('notifyHabits','Unfinished habits')+field('habitTime','Default daily check-in',x.habitTime||'20:00','time','required')+
+ toggle('notifyFocus','Focus timer')+toggle('notifyJournal','Journal check-in','Off')+field('journalTime','Journal time',x.journalTime||'21:00','time','required')
+}
+setInterval(()=>{if($('#delivery'))$('#delivery').textContent=Pocket.reminderStatus()},2000)
+function prefs(){let x=settings();show('Preferences',field('name','First name',x.name||'Mohammad','text','maxlength=22 required')+select('theme','Appearance',x.light?'Light':'Dark',['Dark','Light'])+select('widget','Android widget',x.widget,['Daily progress','Shopping','Habits'])+'<small>Add the LifeOS widget from your launcher.</small>'+reminders(x),o=>{a=a.filter(i=>i.t);if(window.Pocket&&Object.values(o).includes('On'))Pocket.permission();a.push({...x,...o,t:0,light:o.theme==='Light'});dlg.close();save()})}
 function edit(t,id,draft={}){
 let x=a.find(i=>id&&i.id===id)||{t,id:Date.now(),days:[],date:day(),...draft}
-show(names[t],field('title',t===3?'Item':'Title',x.title||'','text','required maxlength=120')+(t===1?select('kind','Type',x.kind,['Task','Appointment','Reminder'])+field('date','Date',x.date,'date','required')+field('time','Notify at (optional)',x.time||'','time')+select('priority','Priority',x.priority,['Normal','High','Low']):t===8?field('date','Entry date',x.date,'date','required')+select('mood','Mood',x.mood,['Calm','Happy','Focused','Tired','Sad','Anxious']):t===9?field('date','Target date',x.date,'date','required')+field('value','Progress',x.value||0,'number','min=0 required')+field('target','Target',x.target||100,'number','min=1 required'):t===3?field('group','List',x.group||'Groceries','text','required maxlength=50'):'')+'<label>Notes<textarea name=notes maxlength=2000>'+esc(x.notes||'')+'</textarea></label>'+(id?'<button type=button onclick="removeRow('+id+')">Delete</button> ':''),o=>{
+show(names[t],field('title',t===3?'Item':'Title',x.title||'','text','required maxlength=120')+(t===1?select('kind','Type',x.kind,['Task','Appointment','Reminder'])+field('date','Date',x.date,'date','required')+field('time','Notify at (optional)',x.time||'','time')+select('priority','Priority',x.priority,['Normal','High','Low']):t===2?field('habitTime','Daily reminder (optional)',x.habitTime||'','time')+'<small>Leave blank to use the time in Preferences.</small>':t===8?field('date','Entry date',x.date,'date','required')+select('mood','Mood',x.mood,['Calm','Happy','Focused','Tired','Sad','Anxious']):t===9?field('date','Target date',x.date,'date','required')+field('value','Progress',x.value||0,'number','min=0 required')+field('target','Target',x.target||100,'number','min=1 required'):t===3?field('group','List',x.group||'Groceries','text','required maxlength=50'):'')+'<label>Notes<textarea name=notes maxlength=2000>'+esc(x.notes||'')+'</textarea></label>'+(id?'<button type=button onclick="removeRow('+id+')">Delete</button> ':''),o=>{
 if(!o.title.trim())return alert('Enter a title')
 if(o.kind==='Reminder'&&!o.time)return alert('Choose a reminder time')
 let at=o.time?new Date(o.date+'T'+o.time).getTime():0
 if(at&&!x.done&&at<=Date.now()&&at!==x.at)return alert('Select a future time')
-if(at&&window.Pocket)Pocket.permission()
+if(window.Pocket&&[1,2,9].includes(t))Pocket.permission()
 Object.assign(x,o,{at});if(!id)a.unshift(x);dlg.close();save()})}
 function removeRow(id){if(confirm('Delete this entry?')){a=a.filter(x=>x.id!==id);dlg.close();save()}}
 function assistant(){show('✦ Smart entry','<p>Try “Remind me to call Mom tomorrow at 6 pm”, “Dentist appointment Friday at 14:30” or “Study in 20 minutes”.</p>'+field('q','Instruction','','text','required maxlength=120'),o=>edit(1,null,parse(o.q)));$('dialog .primary').textContent='Review task'}
@@ -84,7 +92,7 @@ function startTimer(){let duration=Number($('#duration').value);if(!Number.isInt
 function changeTimer(reset){let x=timer();if(reset)a=a.filter(y=>y!==x);else if(x.at){x.left=Math.max(1,x.at-Date.now());x.at=0}else x.at=Date.now()+x.left;save()}
 function timerView(){let x=timer();return (x?'<div class=clock id=count>'+remaining()+'</div><div class=row><button onclick="changeTimer(false)">'+(x.at?'Pause':'Resume')+'</button><button onclick="changeTimer(true)">Reset</button></div>':field('duration','Session length in minutes',25,'number','id=duration min=1 max=180')+'<button class=primary onclick="startTimer()">Start focus</button>')+'<h2>'+minutes()+' minutes today</h2>'+list(7).slice(0,12).map(x=>'<article>'+x.date+' · '+x.duration+' min</article>').join('')}
 function remaining(){let x=timer(),n=Math.max(0,Math.ceil((x.at?x.at-Date.now():x.left)/1000));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
-function tick(){let x=timer();if(!x)return;if(dlg.open)return;if(x.at&&Date.now()>=x.at){let d=new Date(x.at);x.t=7;x.date=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);x.at=0;save()}else if($('#count'))$('#count').textContent=remaining()}
+function tick(){let x=timer();if(!x)return;if(dlg.open)return;if(x.at&&Date.now()>=x.at){let d=new Date(x.at);x.completedAt=x.at;x.t=7;x.date=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);x.at=0;save()}else if($('#count'))$('#count').textContent=remaining()}
 setInterval(tick,500)
 let todayKey=day();setInterval(()=>{if(todayKey!==day()){todayKey=day();render()}},10000)
 render()
