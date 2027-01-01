@@ -1,6 +1,6 @@
-# LifeOS 2.2
+# LifeOS 2.3
 
-Offline Android planner and wallet with optional Supabase synchronization. Package com.lifeos.daily, version code 5. Android 8 or newer with a current Android System WebView.
+Offline Android planner and wallet with optional Supabase synchronization. Package com.lifeos.daily, version code 6. Android 8 or newer with a current Android System WebView.
 
 ## Upgrade
 
@@ -22,7 +22,7 @@ Tasks, appointments, reminder times, habits and check-in dates, shopping, journa
 
 ## Build
 
-Use Linux with Java 17, zip, Android SDK platform 35, Android build-tools 35.0.0 and Eclipse ECJ 3.33.0. Set ANDROID_HOME to the SDK root and ECJ_JAR to the absolute .jar path, then run bash build.sh. The signed result is build/LifeOS-2.2.apk. A locally generated development key will differ from the supplied APK's key. Keep your own signing key private. For your own backend, run supabase.sql once on an empty Supabase project and replace HOST and KEY in Cloud.java.
+Use Linux with Java 17, zip, Android SDK platform 35, Android build-tools 35.0.0 and Eclipse ECJ 3.33.0. Set ANDROID_HOME to the SDK root and ECJ_JAR to the absolute .jar path, then run bash build.sh. The signed result is build/LifeOS-2.3.apk. A locally generated development key will differ from the supplied APK's key. Keep your own signing key private. For your own backend, run supabase.sql once on an empty Supabase project and replace HOST and KEY in Cloud.java.
 
 ## Verification
 

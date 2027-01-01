@@ -3,15 +3,40 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f4f7f4;color:#142f2c;font:15px system-ui;max-width:620px;padding:22px 17px 110px}header,.line,.row,nav{display:flex;align-items:center;gap:10px}header{font-size:23px;font-weight:800;letter-spacing:-1px;margin-bottom:22px}small,label{display:block;color:#617571;font-size:13px;font-weight:500}header small{margin-left:auto;letter-spacing:0}button,input,select{font:inherit;color:inherit;border:none;border-radius:15px;padding:14px;background:white;min-width:0}button{font-weight:650;cursor:pointer}button:active{opacity:.65}section{background:radial-gradient(circle at 106% 100%,#258a6d,transparent 52%),#073e39;color:white;border-radius:26px;padding:20px;box-shadow:0 9px 22px #073e391e}section button{background:#ffffff19;padding:7px 13px}section small{color:#bce3d6}h1{font-size:clamp(24px,8vw,38px);margin:6px 0 16px;letter-spacing:-1px;overflow-wrap:anywhere}.line{justify-content:space-between}.pair{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0 24px}.pair button{text-align:left;background:#d2f5e6;color:#086449;padding:16px;overflow-wrap:anywhere}.pair button+button{background:#ffe6d7;color:#994324}.pair strong{display:block;font-size:20px;margin-top:9px}nav{gap:4px;margin-bottom:15px}nav button{flex:1;padding:10px 2px;background:transparent;font-size:13px}button.on,.primary{background:#073e39;color:white}input,select,.primary{width:100%}input,select{border:1px solid #dfebe6;font-size:16px;margin:6px 0 13px}h2{font-size:20px;margin:12px 0}article{background:white;border-radius:20px;padding:0 14px}.row{width:100%;padding:16px 0;text-align:left;border-radius:0;border-bottom:1px solid #eef2ee;overflow-wrap:anywhere}.row span{flex:1;min-width:0}.row b{max-width:45%;text-align:right}.row small{margin-top:4px}i{font-style:normal;background:#edf1ff;color:#535b9a;width:38px;height:38px;display:grid;place-items:center;border-radius:13px;font-size:19px}.k1 i{background:#d2f5e6;color:#086449}.k2 i{background:#ffe6d7;color:#994324}footer{position:fixed;bottom:0;left:0;right:0;padding:18px;background:linear-gradient(transparent,#f4f7f4 35%);text-align:center}footer button{width:100%;max-width:580px;background:#a0facd;box-shadow:0 5px 20px #073e3920;padding:17px;font-size:17px}dialog{border:0;color:inherit;width:100%;max-width:600px;margin:auto auto 0;border-radius:26px 26px 0 0;padding:20px;max-height:94vh;overflow:auto;overflow-wrap:anywhere}dialog::backdrop{background:#05282288}dialog button{background:#eff5f2}p{line-height:1.6}#bars{display:flex;align-items:end;gap:6px;height:58px;margin-top:8px}#bars div{flex:1;text-align:center;font-size:11px;color:#c1e0d5}em{display:block;background:#90f3c2;border-radius:6px;margin:0 auto 5px;max-width:28px}.empty{text-align:center;padding:30px 10px}.empty i{margin:0 auto 12px}
 body.dark{background:#10141e;color:#eff0ff;color-scheme:dark}.dark :is(button,article,dialog,input,select){background:#212737;color:#f0efff;border-color:#33394a}.dark :is(small,label){color:#c4bed8}.dark section{background:linear-gradient(115deg,#302755,#604897)}.dark footer{background:linear-gradient(transparent,#10141e 35%)}.dark :is(.primary,button.on,footer button){background:#c8b5ff;color:#231845}.dark .pair button{color:#a0facd}.dark .pair button+button{color:#ffcca0}
+body{--bg:#0b101a;--surface:#141c29;--line:#253042;--ink:#f4f6ff;--sub:#a0aec4;--accent:#9ceada;--tint:#203c40;--mint:var(--accent);background:var(--bg)!important;color:var(--ink)!important;padding:18px 18px 118px;letter-spacing:-.2px}
+body.light,body.wallet:not(.dark){--bg:#f3f6fa;--surface:white;--line:#dde5ed;--ink:#132137;--sub:#52657e;--accent:#076958;--tint:#d8f5ee;--mint:var(--accent)}
+body :is(small,label,p){color:var(--sub)!important}body :is(button,input,select,textarea,dialog,article){background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:16px}
+body button{transition:transform .16s}button:active{transform:scale(.97)}body :is(.primary,.checked,footer button,button.on,.add){background:var(--accent)!important;color:var(--bg)!important;border:0!important}
+body :is(input,textarea,select):focus{outline:2px solid var(--accent)}
+header{letter-spacing:-.7px;font-size:21px}header button{padding:10px;display:flex;align-items:center;gap:6px}header span{display:flex;gap:9px;align-items:center}
+header strong{display:grid;place-items:center;background:linear-gradient(140deg,#b9fbe4,#72c7dd);width:33px;height:33px;border-radius:11px;color:#122d36}
+svg{display:block;width:22px;height:22px}
+body section{background:radial-gradient(ellipse at 95% 5%,#416b8b,transparent 68%),linear-gradient(120deg,#182e4a,#235264)!important;border:1px solid #ffffff20;color:white;box-shadow:0 10px 24px #0001;border-radius:24px;overflow:hidden;position:relative;isolation:isolate}
+body section :is(small,p){color:#d2e9f7!important}body section button{background:#ffffff18!important;color:white!important;border:1px solid #ffffff32!important}
+body dialog{margin:auto auto 0;max-height:91vh;max-width:620px;width:100%;border-radius:28px 28px 0 0;padding:20px 22px 32px;background:var(--bg)!important}
+dialog::before{content:'';display:block;margin:0 auto 16px;width:40px;height:4px;background:var(--line);border-radius:4px}
+dialog::backdrop{background:#030912ad;backdrop-filter:blur(5px)}
+dialog .primary{width:100%;padding:16px}dialog label{font-weight:600}dialog :is(input,textarea,select){font-size:16px;margin:7px 0 13px;padding:14px}
+h2{font-size:18px;letter-spacing:-.5px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body.wallet header{font-size:23px}body.wallet header button{font-size:14px}
+.wallet section{padding:20px;background:radial-gradient(ellipse at 95% 0%,#44778b,transparent 65%),linear-gradient(140deg,#192b48,#12544f)!important}
+.wallet section h1{font-size:36px;margin:12px 0 20px}.wallet section button{padding:6px 10px}
+#bars{gap:3px}.wallet .pair button{padding:16px 10px;font-size:13px}.pair strong{color:var(--accent);font-size:21px}.pair button+button strong{color:#ed926f}
+.wallet nav{background:var(--surface);border-radius:16px;padding:4px;gap:1px}.wallet nav button{font-size:12px;border:0!important;border-radius:12px}
+.wallet .row{border:0!important;border-radius:0;border-bottom:1px solid var(--line)!important}.row small{font-size:12px}
+body.wallet footer{background:linear-gradient(transparent,var(--bg) 32%)}.wallet footer button{border-radius:22px;font-size:16px}
+.wallet #query{background:var(--surface);font-size:14px}.wallet article{overflow:hidden}
 </style>
-<header><button onclick="window.Pocket?Pocket.page(false):location.href='index.html'">← Home</button> Wallet<small>● Local first</small></header>
+<body class="wallet"><header><button onclick="window.Pocket?Pocket.page(false):location.href='index.html'">← Home</button> Wallet<small>● Local first</small></header>
 <section><div class=line><small>Monthly spending</small><div><button onclick="month(-1)">‹</button> <span id=period></span> <button onclick="month(1)">›</button></div></div><h1 id=total></h1><small>Daily expenses · ₹</small><div id=bars></div></section>
 <div class=pair><button onclick="filterBy(1)">↙　Owed to me<strong id=receive></strong></button><button onclick="filterBy(2)">↗　I owe<strong id=owe></strong></button></div>
 <div class=line><h2>Activity</h2><small>All dates</small></div><nav id=tabs></nav>
 <input id=query type=search placeholder="Search people, categories or notes" oninput="render()">
 <article id=list></article><footer><button onclick="edit()">＋　Add entry</button></footer><dialog id=sheet></dialog>
 <script>
-if(window.Pocket&&!JSON.parse(Pocket.state()).some(x=>x.t===0&&x.light))document.body.className="dark"
+if(window.Pocket&&!JSON.parse(Pocket.state()).some(x=>x.t===0&&x.light))document.body.classList.add("dark")
 const $=id=>document.getElementById(id),db=window.Pocket||{read:()=>localStorage.data||'[]',save:(old,s)=>(localStorage.data=s,true)},data=JSON.parse(db.read()),sheet=$('sheet')
 let snapshot=JSON.stringify(data);let tab=0,view=new Date();view.setDate(1)
 const labels=['Expense','I lent','I owe'],cats=['Food','Travel','Shopping','College','Bills','Health','Entertainment','Other']
